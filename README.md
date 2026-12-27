@@ -170,6 +170,8 @@ Every tool on every supported release:
 | **Firmware and snapshots** | ✅ | ✅ | ✅ | ✅ |
 | **Backups** | ✅ | ✅ | ✅ | ✅ |
 | **Monit** | ✅ | ✅ | ✅ | ✅ |
+| **Intrusion detection alerts** | ✅ | ✅ | ✅ | ✅ |
+| **CrowdSec alerts** | plugin | plugin | plugin | plugin |
 | **HAProxy (os-haproxy plugin)**, other tools | plugin | plugin | plugin | plugin |
 | HAProxy (os-haproxy plugin): `haproxy_certificate_list`, `haproxy_certificate_create` | ✅ | ✅ | ✅ | ✅ |
 | **ACME (os-acme-client plugin)** | plugin | plugin | plugin | plugin |

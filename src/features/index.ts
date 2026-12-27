@@ -28,6 +28,8 @@ import packetCapture from './packet-capture.js';
 import firmware from './firmware.js';
 import backups from './backups.js';
 import monit from './monit.js';
+import ids from './ids.js';
+import crowdsec from './crowdsec.js';
 import haproxy from './haproxy.js';
 import acme from './acme.js';
 import ssh from './ssh.js';
@@ -54,6 +56,8 @@ export const FEATURES: readonly Feature[] = [
   firmware,
   backups,
   monit,
+  ids,
+  crowdsec,
   haproxy,
   acme,
   ssh,

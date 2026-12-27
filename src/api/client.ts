@@ -100,6 +100,7 @@ function privilegeFor(path: string): { name: string; why: string } | undefined {
  * by shape, because the module and log name vary.
  */
 export const POST_READS: ReadonlyArray<{ route: string; why: string }> = [
+  { route: 'ids/service/queryalerts', why: 'IDS ServiceController::queryAlertsAction is POST-only and invokes ids query alerts to read the Suricata EVE log; it changes nothing.' },
   { route: 'diagnostics/firewall/querystates', why: 'FirewallController::queryStatesAction lists states; it answers only a POST (isPost) and kills nothing.' },
   { route: 'firewall/aliasutil/findreferences', why: 'AliasUtilController::findReferencesAction looks up which aliases hold an address; it reads the address from POST only.' },
   { route: 'ipsec/sessions/searchphase2', why: 'SessionsController::searchPhase2Action lists the child SAs of the tunnel whose id it reads from POST only.' },

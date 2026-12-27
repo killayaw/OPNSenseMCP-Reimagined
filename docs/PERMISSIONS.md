@@ -67,6 +67,7 @@ one in the release you run is the one that matches your server.
 
 | Privilege | ID | 25.1 | 25.7 | 26.1–26.1.10 | 26.1.11+ | 26.7 | 26.7.1+ |
 |---|---|---|---|---|---|---|---|
+| CrowdSec | `page-user-crowdsec` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Diagnostics: ARP Table | `page-diagnostics-arptable` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Diagnostics: Log: Firewall: General | `page-diagnostics-logs-firewall-general` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Diagnostics: Logs: DHCP | `page-diagnostics-logs-dhcp` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -100,6 +101,7 @@ one in the release you run is the one that matches your server.
 | Services: DHCP: Kea(v4) | `page-dhcp-kea-v4` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Services: Dnsmasq DNS/DHCP: Log File | `page-diagnostics-logs-dnsmasq` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Services: Dnsmasq DNS/DHCP: Settings | `page-services-dnsforwarder` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Services: Intrusion Detection | `page-services-ids` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Services: ISC DHCPv4: Leases | `page-status-dhcpleases` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Services: Unbound | `page-services-unbound` |  |  |  |  |  | ✓ |
 | Services: Unbound DNS: Log File | `page-diagnostics-logs-resolver` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -127,6 +129,7 @@ The same on every release:
 
 | Privilege | ID |
 |---|---|
+| CrowdSec | `page-user-crowdsec` |
 | Diagnostics: ARP Table | `page-diagnostics-arptable` |
 | Diagnostics: Log: Firewall: General | `page-diagnostics-logs-firewall-general` |
 | Diagnostics: Logs: DHCP | `page-diagnostics-logs-dhcp` |
@@ -164,6 +167,7 @@ The same on every release:
 | Services: Dnsmasq DNS/DHCP: Log File | `page-diagnostics-logs-dnsmasq` |
 | Services: Dnsmasq DNS/DHCP: Settings | `page-services-dnsforwarder` |
 | Services: HAProxy | `page-services-haproxy` |
+| Services: Intrusion Detection | `page-services-ids` |
 | Services: ISC DHCPv4: Leases | `page-status-dhcpleases` |
 | Services: Monit | `page-services-monit` |
 | Services: Unbound | `page-services-unbound` |
@@ -226,6 +230,7 @@ The same on every release:
 
 | Privilege | ID |
 |---|---|
+| CrowdSec | `page-user-crowdsec` |
 | Diagnostics: ARP Table | `page-diagnostics-arptable` |
 | Diagnostics: Configuration History | `page-diagnostics-configurationhistory` |
 | Diagnostics: Log: Firewall: General | `page-diagnostics-logs-firewall-general` |
@@ -265,6 +270,7 @@ The same on every release:
 | Services: Dnsmasq DNS/DHCP: Log File | `page-diagnostics-logs-dnsmasq` |
 | Services: Dnsmasq DNS/DHCP: Settings | `page-services-dnsforwarder` |
 | Services: HAProxy | `page-services-haproxy` |
+| Services: Intrusion Detection | `page-services-ids` |
 | Services: ISC DHCPv4: Leases | `page-status-dhcpleases` |
 | Services: Monit | `page-services-monit` |
 | Services: Unbound | `page-services-unbound` |
@@ -319,6 +325,8 @@ also needs "Lobby: Dashboard", which lets the server read the OPNsense version.
 | `firmware` | System: Firmware<br>System: Snapshots |  |  |
 | `backups` | Diagnostics: Configuration History |  |  |
 | `monit` | Services: Monit |  | From 26.1.11 on, changing Monit needs "All pages" |
+| `ids` | Services: Intrusion Detection |  | The page privilege covers all IDS operations; the MCP exposes only alert reads. |
+| `crowdsec` | CrowdSec |  | Only needed with os-crowdsec; its page privilege also covers service and decision changes. |
 | `haproxy` | Services: HAProxy<br>System: Trust: Certificates |  |  |
 | `acme` | Services: ACME Client |  |  |
 | `ssh` | none | | Uses the SSH account (`OPNSENSE_SSH_*`), not the API user |
@@ -387,6 +395,8 @@ also needs "Lobby: Dashboard", which lets the server read the OPNsense version.
 | Status: OpenVPN | `page-status-openvpn` |  | disconnecting users and restarting OpenVPN, even with "Deny config write" |
 | Status: IPsec | `page-status-ipsec` |  | connecting and disconnecting tunnels, even with "Deny config write" |
 | System: Snapshots | `page-snapshots` |  | creating, activating and deleting snapshots, even with "Deny config write" |
+| Services: Intrusion Detection | `page-services-ids` |  | running IDS rule updates and reloads even with "Deny config write" |
+| CrowdSec | `page-user-crowdsec` |  | operating CrowdSec and deleting decisions; the plugin uses one ACL for all its API routes |
 | Services: Monit | `page-services-monit` | before 26.7: WebCfg - Services: Monit System Monitoring page | reading the mail server and Monit web interface passwords, and before 26.1.11 running any program as root through Monit checks |
 | Services: HAProxy | `page-services-haproxy` |  | stopping HAProxy, even with "Deny config write", and reading its user passwords |
 | System: Trust: Certificates | `page-system-certmanager` | before 26.7: System: Certificate Manager | reading certificate private keys |

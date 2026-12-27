@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Read-only Suricata IDS alert queries and CrowdSec alert listing (#44, #59), without exposing rule or decision changes. Results are bounded and omit packet payloads.
+
 ## [1.4.2] - 2026-12-22
 
 Bug and security fixes only.
